@@ -1,0 +1,27 @@
+ip route ネットワーク状況かくにん
+
+sudo systemctl status apache2       staus でapache/ssh/fail2ban/ufw  を確認した
+sudo systemctl status ssh
+sudo systemctl status fail2ban
+sudo  ufw status numbered
+
+sudo tail-n 50 /var/log/auth.log  でログを確認
+sudo grep "sshd" /var/log/auth.log | tail -n 50 でssh接続をかくにん
+
+
+
+## 2  失敗ログからわかったこと
+ログ記録にfailed   とあり今回はログから自分がログイン名を間違えたと推測できた。もし何度もログインの失敗がみられる場合には注意が
+必要であると再認識しログを拾う事は痕跡を辿る事と同じと理解できた
+
+## 3 成功ログからわかったこと
+
+成功ログから読みとれる事は、システムが健全であるからこそスムーズに成功ができる。
+すなわち設定が安定している事が大事であると再度認識した。
+
+
+## 4 気づいた事
+
+sudo grep "sshd"  でssh接続の接続のログを見ていた際にerror connect .. とあり大変焦りを感じたが、自身のVS Code/SSHCODESSHと閉じた際の後始末ログである事が
+わかり安堵した。またシグナル１５はセッション終了の合図
+
